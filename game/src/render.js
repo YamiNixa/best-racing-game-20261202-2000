@@ -323,7 +323,15 @@ export function createRenderer(canvas) {
     ctx.fillStyle = PALETTE.text;
     ctx.font = `400 28px ${FONT}`;
     ctx.fillText('Three laps of the sunset coast. Three rivals. One winner.', WORLD.width / 2, 356);
-    panel(WORLD.width / 2 - 330, 400, 660, 210);
+    // Solid panel: the shared translucent panel let the track bleed through
+    // and the rules ran together. Opaque here so every line reads clean.
+    ctx.fillStyle = '#0a101a';
+    ctx.beginPath();
+    ctx.roundRect(WORLD.width / 2 - 330, 400, 660, 210, 10);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.panelEdge;
+    ctx.lineWidth = 1;
+    ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.text;
     ctx.font = `700 24px ${FONT}`;
@@ -337,7 +345,7 @@ export function createRenderer(canvas) {
       'Cyan chevrons are boost pads. Grass is slow — stay on the road.',
       'First across the line after 3 laps wins. Click also works to start.',
     ];
-    rules.forEach((line, i) => ctx.fillText(line, WORLD.width / 2 - 306, 476 + i * 26));
+    rules.forEach((line, i) => ctx.fillText(line, WORLD.width / 2 - 306, 476 + i * 30));
     if (bestMs > 0) {
       ctx.textAlign = 'center';
       ctx.fillStyle = PALETTE.gold;
